@@ -1,0 +1,42 @@
+services:
+  mysql:
+    image: mysql:8.4
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
+      MYSQL_DATABASE: ${MYSQL_DATABASE}
+      MYSQL_USER: ${MYSQL_USER}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD}
+    ports:
+      - "3306:3306"
+    volumes:
+      - cuentas_mysql_data:/var/lib/mysql
+    healthcheck:
+      test: [ "CMD", "mysqladmin", "ping", "-h", "localhost" ]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+  app:
+    build: .
+    restart: unless-stopped
+    depends_on:
+      mysql:
+        condition: service_healthy
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:mysql://mysql:3306/${MYSQL_DATABASE}
+      SPRING_DATASOURCE_USERNAME: ${MYSQL_USER}
+      SPRING_DATASOURCE_PASSWORD: ${MYSQL_PASSWORD}
+    ports:
+      - "8080:8080"
+volumes:
+  cuentas_mysql_data:
+
+  #• healthcheck en MySQL — Docker Compose espera a que MySQL esté realmente listo para aceptar
+  #conexiones antes de arrancar la aplicación, evitando errores de arranque por condición de carrera.
+  #• depends_on: condition: service_healthy — la app no inicia hasta que el healthcheck de MySQL pase.
+  #• SPRING_DATASOURCE_URL con host mysql — dentro de la red interna de Docker Compose, los servicios se
+  #resuelven por nombre; por eso ya no usamos localhost.
+  #• Las variables de entorno SPRING_DATASOURCE_* sobreescriben automáticamente lo definido en
+  #application.yml (Spring Boot da prioridad a las variables de entorno sobre el archivo de configuración
+  #empaquetado).
+  #• volumes: cuentas_mysql_data — persiste los datos de MySQL aunque el contenedor se reinicie o se recree.

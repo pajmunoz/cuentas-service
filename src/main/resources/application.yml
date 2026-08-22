@@ -1,0 +1,28 @@
+spring:
+  application:
+    name: cuentas-service
+  datasource:
+    url: jdbc:mysql://localhost:3306/cuentas_db
+    username: cuentas_user
+    password: cuentas_pass
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+#ddl-auto: update — solo para desarrollo
+#La propiedad ddl-auto: update le permite a Hibernate crear y modificar tablas automáticamente a partir de tus
+#entidades. Es perfecta para aprender rápido, pero nunca debe usarse en producción: Hibernate puede alterar o
+#  eliminar columnas de forma inesperada al desplegar un cambio de código. En un ambiente productivo (y
+# especialmente en banca) se usan herramientas de migración versionada como Flyway o Liquibase, y la propiedad
+#correcta para ese caso es ddl-auto: validate (Hibernate solo verifica que el esquema coincida, nunca lo
+#  modifica).
+
+
+#Credenciales fuera del código
+#Aquí escribimos el usuario y contraseña directamente en el .yml para simplificar el taller. En un proyecto real, esos
+#valores nunca se versionan en Git: se inyectan como variables de entorno (${DB_USERNAME}, ${DB_PASSWORD})
+#provistas por el orquestador (Kubernetes Secret, Docker secret, o un vault). Retomaremos esta idea en el paso 6
+#con Docker Compose.
