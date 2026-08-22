@@ -1,0 +1,149 @@
+{
+  "info": {
+    "_postman_id": "e5ca7c1f-924b-4ef3-8936-a1dbc60d4752",
+    "name": "cuentas-service",
+    "description": "Taller 3 - docker+ postman - para Desarrollo de apps empresariales UPS",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "4416044"
+  },
+  "item": [
+    {
+      "name": "POST",
+      "item": [
+        {
+          "name": "cuentas-201",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"numero\":\"001-125\",\n\"titular\":\"Ana Ruiz\",\n\"saldoInicial\":500}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{url}}/cuentas",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "cuentas"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "cuentas-400",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"numero\":\"\",\n\"titular\":\"\",\n\"saldoInicial\":-10}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{url}}/cuentas ",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "cuentas "
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "GET",
+      "item": [
+        {
+          "name": "cuentas-200",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{url}}/cuentas",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "cuentas"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "cuentas/1-200",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{url}}/cuentas/5",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "cuentas",
+                "5"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "cuentas/1-500",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{url}}/cuentas/1",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "cuentas",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "DELETE",
+      "item": [
+        {
+          "name": "cuentas/1-204",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{url}}/cuentas/1",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "cuentas",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+  ]
+}
